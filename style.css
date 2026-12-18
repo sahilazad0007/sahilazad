@@ -254,3 +254,8 @@ h1 .w { display:inline-block; background:none; animation:wup .8s cubic-bezier(.2
 [data-theme="dark"] .topics details,
 [data-theme="dark"] .skill,
 [data-theme="dark"] .project-card { background: #0e3237; }
+/* Service cards: always open, not clickable */
+.topics summary { cursor: default; pointer-events: none; }
+.topics summary::after { content: none; }
+.topics details { box-shadow: 6px 6px 0 var(--lime); }
+.topics details:hover { translate: none; }
