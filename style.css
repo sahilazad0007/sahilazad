@@ -234,3 +234,23 @@ h1 .w { display:inline-block; background:none; animation:wup .8s cubic-bezier(.2
   #tiles { height:300px; }
   .site-nav { align-items:flex-start; }
 }
+/* ===== Dark mode fixes ===== */
+
+/* Headline: normal words light, highlighted words dark */
+[data-theme="dark"] h1 span { color: inherit; }
+[data-theme="dark"] mark,
+[data-theme="dark"] mark .w,
+[data-theme="dark"] h1 span:not(.w) { color: #082f35; }
+
+/* Footer and tab bar stay dark in both themes */
+[data-theme="dark"] .site-footer { background: #031416; color: #e7f2ee; }
+[data-theme="dark"] .site-footer a,
+[data-theme="dark"] .site-footer p { color: #e7f2ee; }
+[data-theme="dark"] .tabbar { background: #0b3a40; }
+[data-theme="dark"] .tabbar button { color: #e7f2ee; }
+[data-theme="dark"] .tabbar button[aria-selected="true"] { background: var(--lime); color: #082f35; }
+
+/* Slightly lighter cards so they stand out from the page */
+[data-theme="dark"] .topics details,
+[data-theme="dark"] .skill,
+[data-theme="dark"] .project-card { background: #0e3237; }
