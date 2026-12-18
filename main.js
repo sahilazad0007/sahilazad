@@ -449,3 +449,9 @@ document.querySelectorAll(".focus a").forEach((a) => a.addEventListener("click",
     new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(loop); }).observe(box);
   }).catch(() => box.remove());
 })();
+// Keep all service cards permanently open
+document.querySelectorAll(".topics details").forEach((d) => {
+  d.open = true;
+  d.querySelector("summary").addEventListener("click", (e) => e.preventDefault());
+  d.addEventListener("toggle", () => { d.open = true; });
+});
