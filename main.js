@@ -175,7 +175,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Home: group the long service sections into tabs.
 (function tabs() {
-  const items = [["analytics-title", "Analytics"], ["automation-title", "AI and automation"], ["bi-title", "Business intelligence"], ["reports-title", "Reports and MIS"], ["web-title", "Web"], ["tools-title", "Tech stack"]]
+  const items = [["analytics-title", "Analytics"], ["automation-title", "AI and automation"], ["bi-title", "Business intelligence"], ["reports-title", "Business process automation"], ["web-title", "Web"], ["tools-title", "Tech stack"]]
     .map(([id, name]) => ({ name, panel: document.getElementById(id)?.closest("section") })).filter((i) => i.panel);
   if (!items.length) return;
   const bar = document.createElement("div");
