@@ -455,3 +455,40 @@ document.querySelectorAll(".topics details").forEach((d) => {
   d.querySelector("summary").addEventListener("click", (e) => e.preventDefault());
   d.addEventListener("toggle", () => { d.open = true; });
 });
+// ===== Cursor effects: spotlight, card glow, dot + ring =====
+(function cursorFx() {
+  if (still || !matchMedia("(pointer:fine)").matches) return;
+  const root = document.documentElement;
+  const make = (cls) => { const el = document.createElement("div"); el.className = cls; el.setAttribute("aria-hidden", "true"); document.body.append(el); return el; };
+  const spot = make("spotlight"), dot = make("cursor-dot"), ring = make("cursor-ring");
+  root.classList.add("has-cursor");
+
+  // Cards that get the following glow
+  document.querySelectorAll(".topics details,.focus a,.skill,.project-card,.direct-links li,.post-row,.timeline-entry")
+    .forEach((c) => (c.dataset.glow = ""));
+
+  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+  addEventListener("pointermove", (e) => {
+    x = e.clientX; y = e.clientY;
+    root.style.setProperty("--mx", x + "px");
+    root.style.setProperty("--my", y + "px");
+    root.classList.add("cursor-on");
+    const t = e.target;
+    root.classList.toggle("cursor-text", !!t.closest?.("input,textarea"));
+    root.classList.toggle("cursor-link", !!t.closest?.("a,button,summary,label"));
+    const card = t.closest?.("[data-glow]");
+    if (card) {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--x", x - r.left + "px");
+      card.style.setProperty("--y", y - r.top + "px");
+    }
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => root.classList.remove("cursor-on"));
+
+  (function loop() {
+    rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+    dot.style.transform = `translate(${x}px,${y}px)`;
+    ring.style.transform = `translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(loop);
+  })();
+})();
