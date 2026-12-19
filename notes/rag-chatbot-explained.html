@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a RAG chatbot is, in plain language — Sahil Azad</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23082f35%27/><rect x=%2711%27 y=%2711%27 width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%23dff25b%27/></svg>">
+<meta name="description" content="A plain-language guide to RAG chatbots: what they are, how they work, and when they are worth building.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../main.js" defer></script>
+</head>
+<body data-page="blog">
+<main id="main" class="wrap inner-page">
+<article class="reading">
+<a class="text-link" href="../blog.html"><span aria-hidden="true">←</span> All notes</a>
+<header class="reading-head"><p class="eyebrow">AI</p><h1>What a RAG chatbot is, in plain language</h1><p class="lead">A chatbot that looks things up in your documents before it answers.</p></header>
+
+<p>You have probably seen a chatbot give a confident answer that turned out to be wrong. It happens because a standard AI model answers from what it learned during training. It has never read your price list, your policy document or last week's report. RAG is a way to fix that.</p>
+
+<h2>RAG in one sentence</h2>
+<p>RAG stands for retrieval-augmented generation. The chatbot first looks up relevant information in your own documents, then writes its answer using what it found.</p>
+
+<h2>An open-book exam</h2>
+<p>A normal chatbot takes the exam from memory. A RAG chatbot is allowed to open the book. It finds the right page first, then answers the question using that page.</p>
+
+<h2>How it works, step by step</h2>
+<ol>
+<li><strong>Prepare your documents.</strong> PDFs, sheets, web pages or help articles are split into small chunks of text.</li>
+<li><strong>Turn each chunk into numbers.</strong> An embedding model converts the meaning of each chunk into a list of numbers, so that similar ideas end up close together.</li>
+<li><strong>Store them in a vector database.</strong> This is a database built to search by meaning rather than by exact words.</li>
+<li><strong>Search when someone asks a question.</strong> The question is converted the same way, and the database returns the few chunks closest in meaning.</li>
+<li><strong>Write the answer.</strong> The language model receives the question and those chunks, and writes a reply based on them. Good setups also show which document the answer came from.</li>
+</ol>
+
+<h2>What it is good for</h2>
+<ul>
+<li>Answering staff or customer questions from a policy, product or help document.</li>
+<li>Searching a large pile of reports, contracts or manuals in plain English.</li>
+<li>Giving a team one place to ask "what is our process for this?"</li>
+<li>Pulling facts from documents that change often, without retraining anything.</li>
+</ul>
+
+<h2>What it cannot do</h2>
+<ul>
+<li>It cannot fix poor source material. If the documents are outdated or contradict each other, the answers will be too.</li>
+<li>It can still get things wrong. A RAG chatbot makes errors less likely, but it does not remove them.</li>
+<li>It is not a replacement for a database. For exact figures such as totals and counts, a query or a dashboard is more reliable than a chatbot.</li>
+</ul>
+
+<h2>What makes one work well</h2>
+<ul>
+<li><strong>Clean, current documents.</strong> This matters more than any tool choice.</li>
+<li><strong>Sensible chunking.</strong> Chunks that are too small lose context, and chunks that are too large bring in noise.</li>
+<li><strong>Source links.</strong> Showing where an answer came from lets people check it.</li>
+<li><strong>An "I don't know" response.</strong> If nothing relevant is found, the bot should say so instead of guessing.</li>
+<li><strong>Testing with real questions.</strong> Collect the questions people actually ask and check the answers before launch.</li>
+<li><strong>Privacy.</strong> Decide which documents the bot may read and who may ask about them.</li>
+</ul>
+
+<h2>Is it right for you?</h2>
+<p>If people regularly lose time hunting through documents for answers, it is worth considering. If the answers live in structured data, such as sales numbers or stock levels, a dashboard is usually the better tool.</p>
+
+<a class="article-next" href="automation-first-steps.html">Next note <strong>What to automate first <span aria-hidden="true">↗</span></strong></a>
+</article>
+</main>
+</body>
+</html>
