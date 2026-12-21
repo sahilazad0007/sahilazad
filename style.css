@@ -318,3 +318,19 @@ html body [data-glow]:hover {
   .showcase { grid-template-columns: 1fr; padding: 28px; }
   .showcase-areas { grid-template-columns: 1fr; }
 }
+/* ===== How I work: delivery process ===== */
+.process-intro { max-width: 62ch; color: var(--muted); margin: -8px 0 28px; }
+.process { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.process li { display: flex; flex-direction: column; gap: 8px; padding: 22px; background: var(--card); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--lime); transition: translate .2s; }
+.process li:hover { translate: 0 -3px; }
+.p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.p-num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--deep); color: var(--lime); font: 800 .95rem var(--head); }
+.p-phase { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.process h3 { font-size: 1.3rem; }
+.process p { color: var(--muted); }
+.p-out { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; }
+.p-out b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+.p-out span { font-size: .78rem; font-weight: 600; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; }
+.process-note { margin-top: 26px; padding: 18px 22px; border-left: 4px solid var(--lime); background: var(--card); border-radius: 0 14px 14px 0; }
+@media (max-width: 1000px) { .process { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .process { grid-template-columns: 1fr; } }
