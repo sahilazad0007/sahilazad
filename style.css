@@ -370,3 +370,9 @@ main > .tabbar { display: none; }
 }
 .process-note::before { content: none; }
 .process-note strong { color: var(--ink); font-size: inherit; margin-right: 0; }
+.process-note {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  padding: 24px 28px;
+}
+.process-note strong { font-size: 1.3rem; }
