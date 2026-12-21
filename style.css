@@ -356,40 +356,17 @@ main > .tabbar { display: none; }
 [data-theme="dark"] .tile .t-count { background: var(--lime); color: #082f35; }
 
 @media (max-width: 800px) { .tile, .tile.big { grid-column: span 6; } }
-/* ===== How I work: quality note (matches the projects showcase) ===== */
 .process-note {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 28px;
-  padding: 26px 32px;
-  border: 1px solid #ffffff1f;
-  border-left: 1px solid #ffffff1f;
-  border-radius: 24px;
-  background: radial-gradient(110% 160% at 90% 0%, #0f4a50, var(--deep) 62%);
-  color: #b9d3ce;
-  font-size: 1.05rem;
-  line-height: 1.55;
+  display: block;
+  position: static;
+  margin-top: 26px;
+  padding: 18px 22px;
+  border: 0;
+  border-left: 4px solid var(--lime);
+  border-radius: 0 14px 14px 0;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1rem;
 }
-.process-note::before {
-  content: "✓";
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--lime);
-  color: #082f35;
-  font: 800 1.2rem var(--head);
-}
-.process-note strong {
-  color: var(--lime);
-  font-family: var(--head);
-  font-size: 1.15rem;
-  margin-right: 4px;
-}
-@media (max-width: 640px) {
-  .process-note { flex-direction: column; align-items: flex-start; padding: 22px; }
-}
+.process-note::before { content: none; }
+.process-note strong { color: var(--ink); font-size: inherit; margin-right: 0; }
