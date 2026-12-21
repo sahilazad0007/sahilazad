@@ -333,7 +333,6 @@ html body [data-glow]:hover {
 .p-out { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; }
 .p-out b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
 .p-out span { font-size: .78rem; font-weight: 600; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; }
-.process-note { margin-top: 26px; padding: 18px 22px; border-left: 4px solid var(--lime); background: var(--card); border-radius: 0 14px 14px 0; }
 @media (max-width: 1000px) { .process { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .process { grid-template-columns: 1fr; } }
 /* ===== Services: bento grid ===== */
