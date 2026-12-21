@@ -296,6 +296,8 @@ html body [data-glow]:hover {
 .showcase-areas h3 { color: #fff; font-size: 1.15rem; }
 .showcase-areas p { color: #b9d3ce; font-size: .92rem; }
 .showcase-areas em { position: absolute; top: 16px; right: 16px; font-style: normal; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #082f35; background: var(--lime); padding: 3px 8px; border-radius: 99px; }
+.process-note p { color: var(--lime); }
+.process-note p { color: #b9d3ce; font-size: .92rem; }
 
 /* Small visuals inside the tiles */
 .viz { display: flex; align-items: flex-end; gap: 5px; height: 44px; margin-top: 10px; }
