@@ -334,38 +334,3 @@ html body [data-glow]:hover {
 .process-note { margin-top: 26px; padding: 18px 22px; border-left: 4px solid var(--lime); background: var(--card); border-radius: 0 14px 14px 0; }
 @media (max-width: 1000px) { .process { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .process { grid-template-columns: 1fr; } }
-/* ===== Services: professional layout ===== */
-
-/* Tab bar */
-main > .tabbar { gap: 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; counter-reset: tab; box-shadow: 0 10px 30px -22px rgba(8,47,53,.5); }
-main > .tabbar button { counter-increment: tab; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 18px; border-radius: 13px; color: var(--muted); font-weight: 700; white-space: nowrap; }
-main > .tabbar button::before { content: counter(tab, decimal-leading-zero); font: 800 .72rem var(--head); letter-spacing: .04em; color: var(--teal); }
-main > .tabbar button:hover { color: var(--ink); background: var(--paper); }
-main > .tabbar button[aria-selected="true"] { background: var(--deep); color: #fff; }
-main > .tabbar button[aria-selected="true"]::before { color: var(--lime); }
-
-/* Section header */
-.area-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 22px; }
-.area-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
-.count { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; background: var(--deep); color: var(--lime); }
-.area-intro { flex-basis: 100%; max-width: 64ch; color: var(--muted); font-size: 1.05rem; }
-
-/* Cards */
-.topics { gap: 16px; counter-reset: cap; }
-.topics details { counter-increment: cap; padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 18px; box-shadow: none; transition: border-color .2s, box-shadow .25s, translate .2s; }
-.topics details[open] { box-shadow: none; }
-.topics details:hover { translate: 0 -3px; border-top-color: var(--lime); box-shadow: 0 16px 34px -24px rgba(8,47,53,.55); }
-.topics summary { display: flex; align-items: baseline; gap: 12px; font: 800 1.15rem var(--head); }
-.topics summary::before { content: counter(cap, decimal-leading-zero); font: 800 .75rem var(--head); letter-spacing: .04em; color: var(--teal); }
-.topics p.cap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.cap span { font-size: .78rem; font-weight: 600; line-height: 1.2; padding: 5px 11px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); transition: background .2s, color .2s, border-color .2s; }
-.cap span:hover { background: var(--lime); border-color: var(--lime); color: #082f35; }
-
-/* Dark mode */
-[data-theme="dark"] main > .tabbar { background: var(--card); border-color: var(--line); }
-[data-theme="dark"] main > .tabbar button { color: var(--muted); }
-[data-theme="dark"] main > .tabbar button:hover { color: var(--ink); background: #ffffff0d; }
-[data-theme="dark"] main > .tabbar button[aria-selected="true"] { background: var(--lime); color: #082f35; }
-[data-theme="dark"] main > .tabbar button[aria-selected="true"]::before { color: #082f35; }
-[data-theme="dark"] .topics details { background: #0e3237; }
-[data-theme="dark"] .count { background: var(--lime); color: #082f35; }
