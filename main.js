@@ -352,7 +352,7 @@ document.querySelectorAll(".focus a").forEach((a) => a.addEventListener("click",
   e.preventDefault();
   history.replaceState(null, "", a.hash);
   dispatchEvent(new HashChangeEvent("hashchange"));
-  document.querySelector(".tabbar")?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+  document.querySelector(".bento")?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
 }));
 
 // Hero 3D: cubes scatter, then stack into a bar chart. Falls back to flat tiles without WebGL.
@@ -491,4 +491,39 @@ document.querySelectorAll(".topics details").forEach((d) => {
     ring.style.transform = `translate(${rx}px,${ry}px)`;
     requestAnimationFrame(loop);
   })();
+})();
+// ===== Services: bento grid overview =====
+(function bento() {
+  const bar = document.querySelector("main > .tabbar"); if (!bar) return;
+  const buttons = [...bar.querySelectorAll("button")];
+  const areas = [...document.querySelectorAll(".area")];
+  const INTRO = {
+    analytics: "Forecasts, KPIs and clear decisions from your data.",
+    automation: "AI agents, RAG and workflows that remove manual work.",
+    bi: "Power BI and Looker Studio dashboards on one trusted data model.",
+    reports: "Excel, Sheets and custom systems that automate operations.",
+    web: "Fast, responsive sites and interactive 3D experiences.",
+  };
+  const grid = document.createElement("div");
+  grid.className = "bento";
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", "Service areas");
+
+  const tiles = areas.map((area, i) => {
+    const t = document.createElement("button");
+    t.type = "button";
+    t.className = "tile" + (i < 2 ? " big" : "");
+    t.innerHTML = `<span class="t-num">0${i + 1}</span><h3>${area.querySelector("h2").textContent}</h3><p>${INTRO[area.id] || ""}</p><span class="t-count">${area.querySelectorAll(".topics details").length} capabilities</span><span class="t-go" aria-hidden="true">↓</span>`;
+    t.addEventListener("click", () => {
+      buttons[i].click();
+      area.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    });
+    grid.append(t);
+    return t;
+  });
+
+  bar.before(grid);
+  const sync = () => tiles.forEach((t, i) => t.classList.toggle("sel", buttons[i].getAttribute("aria-selected") === "true"));
+  new MutationObserver(sync).observe(bar, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
+  sync();
 })();
