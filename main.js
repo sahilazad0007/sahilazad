@@ -492,3 +492,46 @@ document.querySelectorAll(".topics details").forEach((d) => {
     requestAnimationFrame(loop);
   })();
 })();
+// ===== Services: professional layout (tags, counts, intro lines) =====
+(function services() {
+  const INTRO = {
+    analytics: "Turn raw business data into forecasts, performance insights and clear decisions.",
+    automation: "AI agents, workflows and integrations that take manual work off your team.",
+    bi: "Dashboards and data models that give everyone one trusted version of the numbers.",
+    reports: "Spreadsheet, script and workflow systems that automate daily operations.",
+    web: "Fast, responsive websites and interactive experiences, built and deployed end to end.",
+  };
+  const split = (text) => {
+    const parts = text.replace(/\.\s*$/, "").split(", ");
+    const last = parts.pop(), i = last.lastIndexOf(" And ");
+    if (i > 0) parts.push(last.slice(0, i), last.slice(i + 5)); else parts.push(last);
+    return parts.filter(Boolean);
+  };
+  document.querySelectorAll(".area").forEach((area) => {
+    const head = area.querySelector(".area-head");
+    const cards = area.querySelectorAll(".topics details");
+    if (!head || head.dataset.done) return;
+    head.dataset.done = "1";
+
+    const badge = document.createElement("span");
+    badge.className = "count";
+    badge.textContent = `${cards.length} capabilities`;
+    head.querySelector("h2").after(badge);
+
+    if (INTRO[area.id]) {
+      const p = document.createElement("p");
+      p.className = "area-intro";
+      p.textContent = INTRO[area.id];
+      head.append(p);
+    }
+
+    cards.forEach((card) => {
+      const p = card.querySelector("p");
+      if (!p) return;
+      const items = split(p.textContent);
+      p.className = "cap";
+      p.innerHTML = "";
+      items.forEach((t) => { const s = document.createElement("span"); s.textContent = t; p.append(s); });
+    });
+  });
+})();
