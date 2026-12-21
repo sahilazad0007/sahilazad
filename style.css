@@ -148,7 +148,7 @@ input,textarea { width:100%; font:inherit; padding:12px; border:2px solid var(--
 .direct-links a span { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #082f35; color: #dff25b; }
 /* Ticker logos */
 .ticker span:not(.dup) { display: inline-grid; place-items: center; min-width: 76px; height: 60px; padding: 0 14px; margin-right: 24px; background: #fff; border-radius: 16px; }
-.ticker img { height: 36px; width: auto; }
+.ticker img { height: 36px; width: auto; filter: none !important; opacity: 1; }
 .ticker .dup { display: flex; }
 /* Clean logo strip */
 .ticker { background: transparent; border-block: 0px solid #c9dbd5; padding: 22px 0; }
