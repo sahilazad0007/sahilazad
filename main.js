@@ -229,20 +229,6 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   addEventListener("resize", () => { cancelAnimationFrame(frame); start = -1e9; frame = requestAnimationFrame(draw); });
   play();
 })();
-
-// Contact form: use the host's form handler, else open an email draft.
-document.querySelector(".contact-form")?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const data = new FormData(event.target);
-  try {
-    const res = await fetch(location.pathname, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data) });
-    if (!res.ok) throw new Error();
-    location.href = "thanks.html";
-  } catch {
-    location.href = `mailto:sahilazad@zohomail.in?subject=${encodeURIComponent("Enquiry from " + data.get("name"))}&body=${encodeURIComponent(data.get("message") + "\n\nReply to: " + data.get("email"))}`;
-  }
-});
-
 // Tabs: show one section at a time (home services, about skills)
 function makeTabs(panels, mount, label) {
   if (!panels.length) return;
