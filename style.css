@@ -376,3 +376,4 @@ main > .tabbar { display: none; }
   padding: 24px 28px;
 }
 .process-note strong { font-size: 1.3rem; }
+.form-status { min-height: 1.4em; margin-top: 12px; font-weight: 700; color: var(--teal); }
