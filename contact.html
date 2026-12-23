@@ -31,14 +31,14 @@
   </li>
 </ul>
   </header>
-  <form class="contact-form" name="contact" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company-site">
-    <input type="hidden" name="form-name" value="contact">
-    <p hidden><label>Leave this field empty <input name="company-site" tabindex="-1" autocomplete="off"></label></p>
-    <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120">
-    <label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
-    <label for="message">What do you need help with?</label><textarea id="message" name="message" rows="5" required maxlength="5000"></textarea>
-    <button class="button" type="submit">Send message <span aria-hidden="true">↗</span></button>
-  </form>
+  <form class="contact-form" name="contact" method="POST">
+  <p hidden><label>Leave this field empty <input name="company-site" tabindex="-1" autocomplete="off"></label></p>
+  <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120">
+  <label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+  <label for="message">What do you need help with?</label><textarea id="message" name="message" rows="5" required maxlength="5000"></textarea>
+  <button class="button" type="submit">Send message <span aria-hidden="true">↗</span></button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
 </main>
 </body>
 </html>
