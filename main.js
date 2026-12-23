@@ -527,3 +527,21 @@ document.querySelectorAll(".topics details").forEach((d) => {
   new MutationObserver(sync).observe(bar, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
   sync();
 })();
+// ===== Contact form -> Google Sheet =====
+(function contactForm() {
+  const form = document.querySelector(".contact-form"); if (!form) return;
+  const URL = "https://script.google.com/macros/s/AKfycbwkfPe_SqVc-InQUZZnDStVBvL0jPwz-q4onI32fi331GIHav5nvQRfGa80dwkjNv0/exec";
+  const btn = form.querySelector("button[type=submit]"), status = form.querySelector(".form-status");
+  const label = btn.innerHTML;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    btn.disabled = true; btn.textContent = "Sending…"; status.textContent = "";
+    try {
+      await fetch(URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
+      location.href = "thanks.html";
+    } catch {
+      btn.disabled = false; btn.innerHTML = label;
+      status.textContent = "Something went wrong. Please try again or message me on WhatsApp.";
+    }
+  });
+})();
