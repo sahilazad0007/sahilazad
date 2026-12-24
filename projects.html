@@ -13,8 +13,8 @@
     .wip { text-align: center; padding-block: 90px; }
     .wip .lead { margin-inline: auto; }
     .wip .actions { justify-content: center; }
-    .loader { width: min(320px, 100%); height: 14px; margin: 36px auto 0; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; }
-    .loader i { display: block; width: 40%; height: 100%; background: var(--teal); animation: load 1.6s ease-in-out infinite alternate; }
+    .wip-bar { width: min(320px, 100%); height: 14px; margin: 36px auto 0; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; }
+    .wip-bar i { display: block; width: 40%; height: 100%; background: var(--teal); animation: load 1.6s ease-in-out infinite alternate; }
     @keyframes load { to { transform: translateX(150%); } }
   </style>
 </head>
@@ -23,7 +23,7 @@
   <p class="eyebrow">Projects</p>
   <h1>Under <span>development.</span></h1>
   <p class="lead">I'm putting together my project case studies. Please check back soon.</p>
-  <div class="loader" aria-hidden="true"><i></i></div>
+  <div class="wip-bar" aria-hidden="true"><i></i></div>
   <div class="actions">
     <a class="button" href="index.html">Back to home</a>
     <a class="button button-outline" href="contact.html">Contact me</a>
