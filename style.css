@@ -398,3 +398,30 @@ html:has(.loader:not(.done)) h1 .w { animation-play-state: paused; } /* headline
 .loader-line { width: min(260px, 60vw); height: 3px; border-radius: 3px; background: #ffffff26; overflow: hidden; }
 .loader-line i { display: block; height: 100%; background: var(--lime); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
 .loader-count { font: 700 .85rem var(--head); letter-spacing: .12em; color: var(--lime); }
+/* ===== Page transitions: teal curtain wipe ===== */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition { background: #082f35; }          /* the teal "curtain" behind the pages */
+
+  /* keep the header still while the page changes */
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(site-header),
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) { animation: none; }
+
+  /* old page slides up and fades out */
+  ::view-transition-old(root) {
+    animation: pageOut .5s cubic-bezier(.77, 0, .18, 1) both;
+  }
+  /* new page is revealed from the bottom */
+  ::view-transition-new(root) {
+    animation: pageIn .7s cubic-bezier(.77, 0, .18, 1) .3s both;
+  }
+
+  @keyframes pageOut {
+    to { opacity: 0; transform: translateY(-6%) scale(.97); }
+  }
+  @keyframes pageIn {
+    from { clip-path: inset(100% 0 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+}
