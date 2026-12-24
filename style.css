@@ -405,17 +405,11 @@ html:has(.loader:not(.done)) h1 .w { animation-play-state: paused; } /* headline
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition { background: #082f35; }          /* the teal "curtain" behind the pages */
 
-  /* keep the header still while the page changes */
-  .site-header { view-transition-name: site-header; }
-  ::view-transition-group(site-header),
-  ::view-transition-old(site-header),
-  ::view-transition-new(site-header) { animation: none; }
-
-  /* old page slides up and fades out */
+  /* old page (header included) slides up and fades out */
   ::view-transition-old(root) {
     animation: pageOut .5s cubic-bezier(.77, 0, .18, 1) both;
   }
-  /* new page is revealed from the bottom */
+  /* new page (header included) is revealed from the bottom */
   ::view-transition-new(root) {
     animation: pageIn .7s cubic-bezier(.77, 0, .18, 1) .3s both;
   }
