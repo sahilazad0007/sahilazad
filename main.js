@@ -531,3 +531,30 @@ document.querySelectorAll(".topics details").forEach((d) => {
     }
   });
 })();
+// ===== Loading screen =====
+(function loader() {
+  const el = document.getElementById("loader"); if (!el) return;
+  let seen = null; try { seen = sessionStorage.getItem("loaded"); } catch {}
+  if (seen || still) { el.remove(); return; } // only once per visit, skipped for reduced motion
+
+  const line = el.querySelector(".loader-line i"), count = el.querySelector(".loader-count");
+  const MIN = 1400, t0 = performance.now();
+  let ready = document.readyState === "complete", shown = 0;
+  addEventListener("load", () => (ready = true), { once: true });
+
+  (function tick(now) {
+    const t = Math.min((now - t0) / MIN, 1);
+    const target = ready ? 1 : Math.min(t, 0.9);        // waits at 90% until the page has truly loaded
+    shown += (target - shown) * 0.12;
+    if (target - shown < 0.002) shown = target;
+    line.style.setProperty("--p", shown);
+    count.textContent = Math.round(shown * 100) + "%";
+    if (shown >= 1 && t >= 1) {
+      el.classList.add("done");
+      try { sessionStorage.setItem("loaded", "1"); } catch {}
+      setTimeout(() => el.remove(), 1100);
+      return;
+    }
+    requestAnimationFrame(tick);
+  })(t0);
+})();
