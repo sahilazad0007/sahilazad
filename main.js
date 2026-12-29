@@ -159,7 +159,7 @@ if (detail) {
   }
 
   const observer = new IntersectionObserver((entries, activeObserver) => {
-    entries.forEach(entry => {
+    entries.forEach(en => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('is-visible');
       activeObserver.unobserve(entry.target);
@@ -523,12 +523,14 @@ document.querySelectorAll(".topics details").forEach((d) => {
     e.preventDefault();
     btn.disabled = true; btn.textContent = "Sending…"; status.textContent = "";
     try {
-      await fetch(URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
-      location.href = "thanks.html";
-    } catch {
-      btn.disabled = false; btn.innerHTML = label;
-      status.textContent = "Something went wrong. Please try again or message me on WhatsApp.";
-    }
+  const res = await fetch(URL, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error);
+  location.href = "thanks.html";
+} catch {
+  btn.disabled = false; btn.innerHTML = label;
+  status.textContent = "Something went wrong. Please try again or message me on WhatsApp.";
+}
   });
 })();
 // ===== Loading screen =====
