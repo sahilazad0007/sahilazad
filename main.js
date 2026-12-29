@@ -1,5 +1,5 @@
 const ROOT = location.pathname.includes("/notes/") ? "../" : "";
-const SHOW_BLOG = false; // change to true to bring the blog back
+const SHOW_BLOG = true; // change to true to bring the blog back
 
 const navigation = [
   ["home", "index.html", "Home"], ["about", "about.html", "About"],
