@@ -1,7 +1,10 @@
 const ROOT = location.pathname.includes("/notes/") ? "../" : "";
+const SHOW_BLOG = false; // change to true to bring the blog back
+
 const navigation = [
   ["home", "index.html", "Home"], ["about", "about.html", "About"],
-  ["projects", "projects.html", "Projects"], ["blog", "blog.html", "Blog"],
+  ["projects", "projects.html", "Projects"],
+  ...(SHOW_BLOG ? [["blog", "blog.html", "Blog"]] : []),
   ["contact", "contact.html", "Contact"]
 ];
 const currentPage = document.body.dataset.page;
@@ -21,7 +24,7 @@ document.body.insertAdjacentHTML("afterbegin", `
 document.body.insertAdjacentHTML("beforeend", `
   <footer class="site-footer">
     <div class="wrap footer-top"><p class="footer-line">Messy data in. Clear answers out.</p><a class="button" href="${ROOT}contact.html">Start a conversation ${arrow}</a></div>
-    <div class="wrap footer-inner"><p>© ${new Date().getFullYear()} Sahil Azad</p><nav aria-label="Footer navigation"><a href="${ROOT}about.html">About</a><a href="${ROOT}blog.html">Blog</a><a href="${ROOT}contact.html">Contact ${arrow}</a><a href="https://www.linkedin.com/in/sahil-azad-64802a252/" target="_blank" rel="noopener noreferrer">LinkedIn ${arrow}</a><a href="https://github.com/sahilazad0007" target="_blank" rel="noopener noreferrer">GitHub ${arrow}</a></nav><a class="to-top" href="#">Back to top <span aria-hidden="true">↑</span></a></div>
+    <div class="wrap footer-inner"><p>© ${new Date().getFullYear()} Sahil Azad</p><nav aria-label="Footer navigation"><a href="${ROOT}about.html">About</a>${SHOW_BLOG ? `<a href="${ROOT}blog.html">Blog</a>` : ""}<a href="${ROOT}contact.html">Contact ${arrow}</a><a href="https://www.linkedin.com/in/sahil-azad-64802a252/" target="_blank" rel="noopener noreferrer">LinkedIn ${arrow}</a><a href="https://github.com/sahilazad0007" target="_blank" rel="noopener noreferrer">GitHub ${arrow}</a></nav><a class="to-top" href="#">Back to top <span aria-hidden="true">↑</span></a></div>
   </footer>`);
 
 const menuButton = document.querySelector(".menu-button");
