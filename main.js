@@ -1,50 +1,3 @@
-// Sample projects. Replace text, numbers and tools with your real work.
-// chart = 7 values (0-100) shown in the dashboard preview. res = [value, label] KPIs.
-const PROJECTS = [
-  { s: "sales-dashboard", t: "Sales Performance Dashboard", tag: "Power BI",
-    blurb: "One live view of revenue, targets and regional performance for the sales team.",
-    tools: ["Power BI", "DAX", "Excel", "SQL"], role: "Analyst and report owner", time: "6 weeks",
-    problem: "Sales numbers lived in five spreadsheets. Leadership waited until the 5th of each month for a report that was already out of date.",
-    steps: ["Mapped every source file and agreed on one definition for revenue and target.", "Built a clean data model with SQL views and Power Query.", "Designed the dashboard around the three questions managers ask most.", "Trained the team and set up a scheduled refresh."],
-    res: [["70%", "less time on reporting"], ["Daily", "refresh, was monthly"], ["5 to 1", "files merged"]],
-    chart: [45, 58, 52, 70, 66, 82, 90] },
-  { s: "auto-mis-report", t: "Automated Daily MIS Report", tag: "Apps Script",
-    blurb: "A script that builds and emails the daily report before the team logs in.",
-    tools: ["Google Sheets", "Apps Script"], role: "Developer", time: "2 weeks",
-    problem: "Someone spent about two hours every morning copying data, formatting it and emailing the report.",
-    steps: ["Listed the manual steps and the checks done at each one.", "Wrote Apps Script to pull, clean and format the data.", "Added a time trigger and an email with the summary.", "Added error alerts so a failed run is never silent."],
-    res: [["2 hrs", "saved every day"], ["0", "manual steps left"], ["100%", "on-time delivery"]],
-    chart: [30, 40, 55, 62, 75, 80, 95] },
-  { s: "inventory-tracker", t: "Inventory Tracker", tag: "Google Sheets",
-    blurb: "Stock levels and reorder alerts in one sheet.",
-    tools: ["Google Sheets", "Apps Script"], role: "Builder", time: "1 week",
-    problem: "Stock-outs were found only after orders failed.",
-    steps: ["Defined reorder levels per item.", "Built the stock sheet with conditional alerts.", "Added a weekly low-stock email."],
-    res: [["40%", "fewer stock-outs"], ["Weekly", "alert email"], ["1", "source of truth"]],
-    chart: [80, 70, 62, 55, 48, 40, 35] },
-  { s: "payroll-reconciliation", t: "Payroll Reconciliation", tag: "Excel",
-    blurb: "Matching attendance and payroll data automatically, with exceptions flagged.",
-    tools: ["Excel", "Power Query", "SQL"], role: "Analyst", time: "3 weeks",
-    problem: "Attendance and payroll were reconciled by hand each month, and mismatches were caught late.",
-    steps: ["Standardised both data sources with Power Query.", "Built match rules and an exceptions list.", "Added a summary tab for HR sign-off."],
-    res: [["3 days", "to 3 hours"], ["95%", "auto-matched"], ["Fewer", "payroll disputes"]],
-    chart: [90, 74, 60, 48, 38, 30, 22] },
-  { s: "churn-analysis", t: "Customer Churn Analysis", tag: "SQL",
-    blurb: "Finding which customers leave, when, and what they had in common.",
-    tools: ["SQL", "Excel", "Power BI"], role: "Analyst", time: "4 weeks",
-    problem: "The business knew churn was rising but not where it was coming from.",
-    steps: ["Cleaned two years of customer and order history in SQL.", "Grouped customers into cohorts by signup month and plan.", "Found the drop-off points and shared them as a short report."],
-    res: [["3", "high-risk segments found"], ["18%", "churn reduced after changes"], ["1", "monthly watch-list"]],
-    chart: [60, 64, 70, 75, 68, 60, 52] },
-  { s: "vendor-payments", t: "Vendor Payment Tracker", tag: "Excel",
-    blurb: "Due dates, aging and approvals for every vendor invoice.",
-    tools: ["Excel", "Power Query"], role: "Builder", time: "2 weeks",
-    problem: "Late payments were common because due dates were tracked in email threads.",
-    steps: ["Collected invoices into one structured table.", "Built an aging view with due-soon highlights.", "Shared a weekly payment plan with finance."],
-    res: [["60%", "fewer late payments"], ["Weekly", "payment plan"], ["1", "shared tracker"]],
-    chart: [40, 52, 58, 66, 74, 80, 88] }
-];
-
 const ROOT = location.pathname.includes("/notes/") ? "../" : "";
 const navigation = [
   ["home", "index.html", "Home"], ["about", "about.html", "About"],
@@ -84,52 +37,6 @@ document.addEventListener("keydown", (event) => {
     menuButton.focus();
   }
 });
-
-const projectUrl = (project) => `project.html?p=${project.s}`;
-const card = (project, index, heading) => `
-  <a class="project-card" href="${projectUrl(project)}">
-    <div class="project-visual" aria-hidden="true">
-      <span class="eyebrow">STUDY / ${String(index + 1).padStart(2, "0")}</span>
-      <div class="mini-chart">${project.chart.map((value) => `<i style="--size:${value}%"></i>`).join("")}</div>
-    </div>
-    <div class="project-info"><div><p class="eyebrow">${project.tag}</p><${heading} class="project-title">${project.t}</${heading}><p>${project.blurb}</p></div><span class="circle-arrow" aria-hidden="true">↗</span></div>
-  </a>`;
-
-const projectGrid = document.querySelector("#projects, #featured-projects");
-if (projectGrid) {
-  const limit = Number(projectGrid.dataset.limit) || PROJECTS.length;
-  const heading = projectGrid.id === "projects" ? "h2" : "h3";
-  projectGrid.innerHTML = PROJECTS.slice(0, limit).map((project, index) => card(project, index, heading)).join("");
-}
-
-const detail = document.getElementById("detail");
-if (detail) {
-  const slug = new URLSearchParams(location.search).get("p") ?? PROJECTS[0].s;
-  const index = PROJECTS.findIndex((project) => project.s === slug);
-  const back = '<a class="text-link" href="projects.html"><span aria-hidden="true">←</span> All projects</a>';
-  if (index < 0) {
-    document.title = "Project Not Found — Sahil Azad";
-    detail.innerHTML = `${back}<header class="reading-head"><h1>Project not found.</h1><p class="lead">Browse the projects page to find an available case study.</p></header>`;
-  } else {
-    const project = PROJECTS[index];
-    const next = PROJECTS[(index + 1) % PROJECTS.length];
-    document.title = `${project.t} — Sahil Azad`;
-    detail.innerHTML = `
-      ${back}
-      <header class="reading-head"><p class="eyebrow">EXAMPLE CASE STUDY / ${project.tag}</p><h1>${project.t}</h1><p class="lead">${project.blurb}</p></header>
-      <div class="chips">${project.tools.map((tool) => `<span>${tool}</span>`).join("")}<span>Role: ${project.role}</span><span>Timeline: ${project.time}</span></div>
-      <div class="dashboard">
-        <p class="eyebrow">DASHBOARD PREVIEW / SAMPLE DATA</p>
-        <div class="kpis">${project.res.map(([value, label]) => `<div><strong>${value}</strong><span>${label}</span></div>`).join("")}</div>
-        <div class="mini-chart" aria-hidden="true">${project.chart.map((value) => `<i style="--size:${value}%"></i>`).join("")}</div>
-      </div>
-      <h2>The problem</h2><p>${project.problem}</p>
-      <h2>The approach</h2><ol>${project.steps.map((step) => `<li>${step}</li>`).join("")}</ol>
-      <h2>Example results</h2><ul>${project.res.map(([value, label]) => `<li><strong>${value}</strong> ${label}</li>`).join("")}</ul>
-      <a class="article-next" href="${projectUrl(next)}">Next project <strong>${next.t} ${arrow}</strong></a>`;
-  }
-}
-
 // Progressive scroll reveals. Native IntersectionObserver keeps the site lightweight.
 (function addScrollMotion() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
