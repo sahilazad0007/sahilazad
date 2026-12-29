@@ -159,7 +159,7 @@ if (detail) {
   }
 
   const observer = new IntersectionObserver((entries, activeObserver) => {
-    entries.forEach(en => {
+    entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('is-visible');
       activeObserver.unobserve(entry.target);
