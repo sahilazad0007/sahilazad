@@ -3,13 +3,16 @@ const SHOW_BLOG = false; // change to true to bring the blog back
 
 const navigation = [
   ["home", "index.html", "Home"], ["about", "about.html", "About"],
+  ["services", "services.html", "Services"],
   ["projects", "projects.html", "Projects"],
   ...(SHOW_BLOG ? [["blog", "blog.html", "Blog"]] : []),
   ["contact", "contact.html", "Contact"]
 ];
 const currentPage = document.body.dataset.page;
 const arrow = '<span aria-hidden="true">↗</span>';
-const navLink = ([page, href, label]) => `<a href="${ROOT}${href}"${page === currentPage ? ' aria-current="page"' : ""}${page === "contact" ? ' class="nav-contact"' : ""}>${label}${page === "contact" ? arrow : ""}</a>`;
+const SERVICES = [["data-analytics.html","Data analytics"],["ai-automation.html","AI and automation"],["business-intelligence.html","Business intelligence"],["process-automation.html","Business process automation"],["web-development.html","Web development"]];
+const servicesMenu = () => `<div class="has-menu"><a href="${ROOT}services.html"${currentPage === "services" ? ' aria-current="page"' : ""}>Services</a><button type="button" class="sub-toggle" aria-label="Show services" aria-expanded="false">▾</button><div class="submenu">${SERVICES.map(([href, label]) => `<a href="${ROOT}${href}">${label}</a>`).join("")}</div></div>`;
+const navLink = ([page, href, label]) => page === "services" ? servicesMenu() : `<a href="${ROOT}${href}"${page === currentPage ? ' aria-current="page"' : ""}${page === "contact" ? ' class="nav-contact"' : ""}>${label}${page === "contact" ? arrow : ""}</a>`;
 const wordmark = `<a href="${ROOT}index.html" class="brand logo" aria-label="Sahil Azad, home"><span aria-hidden="true">sah<span class="dot-i">ı</span>l<b>azad</b></span></a>`;
 document.body.insertAdjacentHTML("afterbegin", `
   <div class="progress" aria-hidden="true"></div>
@@ -83,37 +86,6 @@ document.addEventListener("keydown", (event) => {
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Home: group the long service sections into tabs.
-(function tabs() {
-  const items = [["analytics-title", "Analytics"], ["automation-title", "AI and automation"], ["bi-title", "Business intelligence"], ["reports-title", "Business process automation"], ["web-title", "Web"], ["tools-title", "Tech stack"]]
-    .map(([id, name]) => ({ name, panel: document.getElementById(id)?.closest("section") })).filter((i) => i.panel);
-  if (!items.length) return;
-  const bar = document.createElement("div");
-  bar.className = "tabs"; bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", "Services in detail");
-  items[0].panel.before(bar);
-  const select = (n) => items.forEach((item, i) => {
-    item.panel.hidden = i !== n;
-    item.tab.setAttribute("aria-selected", i === n);
-    item.tab.tabIndex = i === n ? 0 : -1;
-  });
-  items.forEach((item, i) => {
-    item.tab = Object.assign(document.createElement("button"), { type: "button", textContent: item.name, id: `tab-${i}` });
-    item.tab.setAttribute("role", "tab");
-    item.panel.id ||= `panel-${i}`;
-    item.tab.setAttribute("aria-controls", item.panel.id);
-    item.panel.setAttribute("role", "tabpanel");
-    item.tab.onclick = () => select(i);
-    item.tab.onkeydown = (e) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      const n = (i + step + items.length) % items.length;
-      select(n); items[n].tab.focus();
-    };
-    bar.append(item.tab);
-  });
-  select(0);
-})();
-
 // Home hero: noisy points settle into a trend.
 (function signal() {
   const canvas = document.getElementById("signal");
@@ -166,9 +138,6 @@ function makeTabs(panels, mount, label) {
   select(Math.max(fromHash(), 0));
   addEventListener("hashchange", () => { if (fromHash() >= 0) select(fromHash()); });
 }
-
-const areas = [...document.querySelectorAll(".area")];
-makeTabs(areas, (bar) => { document.querySelector(".jump")?.remove(); areas[0].before(bar); }, "Services");
 
 document.querySelectorAll(".skills-grid").forEach((grid) => {
   grid.classList.add("tabbed");
@@ -243,13 +212,6 @@ if (!still && matchMedia("(pointer:fine)").matches) {
     b.addEventListener("pointerleave", () => (b.style.translate = ""));
   });
 }
-
-document.querySelectorAll(".focus a").forEach((a) => a.addEventListener("click", (e) => {
-  e.preventDefault();
-  history.replaceState(null, "", a.hash);
-  dispatchEvent(new HashChangeEvent("hashchange"));
-  document.querySelector(".bento")?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
-}));
 
 // Hero 3D: cubes scatter, then stack into a bar chart. Falls back to flat tiles without WebGL.
 (function board() {
@@ -388,41 +350,6 @@ document.querySelectorAll(".topics details").forEach((d) => {
     requestAnimationFrame(loop);
   })();
 })();
-// ===== Services: bento grid overview =====
-(function bento() {
-  const bar = document.querySelector("main > .tabbar"); if (!bar) return;
-  const buttons = [...bar.querySelectorAll("button")];
-  const areas = [...document.querySelectorAll(".area")];
-  const INTRO = {
-    analytics: "Forecasts, KPIs and clear decisions from your data.",
-    automation: "AI agents, RAG and workflows that remove manual work.",
-    bi: "Power BI and Looker Studio dashboards on one trusted data model.",
-    reports: "Excel, Sheets and custom systems that automate operations.",
-    web: "Fast, responsive sites and interactive 3D experiences.",
-  };
-  const grid = document.createElement("div");
-  grid.className = "bento";
-  grid.setAttribute("role", "group");
-  grid.setAttribute("aria-label", "Service areas");
-
-  const tiles = areas.map((area, i) => {
-    const t = document.createElement("button");
-    t.type = "button";
-    t.className = "tile" + (i < 2 ? " big" : "");
-    t.innerHTML = `<span class="t-num">0${i + 1}</span><h3>${area.querySelector("h2").textContent}</h3><p>${INTRO[area.id] || ""}</p><span class="t-count">${area.querySelectorAll(".topics details").length} capabilities</span><span class="t-go" aria-hidden="true">↓</span>`;
-    t.addEventListener("click", () => {
-      buttons[i].click();
-      area.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
-    });
-    grid.append(t);
-    return t;
-  });
-
-  bar.before(grid);
-  const sync = () => tiles.forEach((t, i) => t.classList.toggle("sel", buttons[i].getAttribute("aria-selected") === "true"));
-  new MutationObserver(sync).observe(bar, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
-  sync();
-})();
 // ===== Contact form -> Google Sheet =====
 (function contactForm() {
   const form = document.querySelector(".contact-form"); if (!form) return;
@@ -469,4 +396,14 @@ document.querySelectorAll(".topics details").forEach((d) => {
     }
     requestAnimationFrame(tick);
   })(t0);
+})();
+
+// Services dropdown: the arrow opens it on touch and keyboard
+(function submenu() {
+  const wrap = document.querySelector(".has-menu"); if (!wrap) return;
+  const btn = wrap.querySelector(".sub-toggle");
+  const set = (open) => { wrap.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", () => set(!wrap.classList.contains("open")));
+  document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) set(false); });
+  wrap.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); btn.focus(); } });
 })();

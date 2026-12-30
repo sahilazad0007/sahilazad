@@ -422,3 +422,15 @@ html:has(.loader:not(.done)) h1 .w { animation-play-state: paused; } /* headline
     to   { clip-path: inset(0 0 0 0); }
   }
 }
+
+}
+
+/* Services dropdown */
+.has-menu { position:relative; display:flex; align-items:center; gap:2px; }
+.sub-toggle { background:none; border:0; color:inherit; cursor:pointer; font:inherit; padding:4px 6px; }
+.submenu { display:none; position:absolute; top:100%; left:0; min-width:260px; padding:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:0 16px 40px #0002; z-index:10; }
+.has-menu:hover .submenu, .has-menu.open .submenu { display:grid; }
+.submenu a { padding:8px 12px; }
+@media (max-width:800px) { .has-menu { flex-wrap:wrap; } .submenu { position:static; display:grid; width:100%; box-shadow:none; } .sub-toggle { display:none; } }
+.sub-toggle { min-height:0; }
+.solo .area-head { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
