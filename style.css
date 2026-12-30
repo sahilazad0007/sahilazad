@@ -473,3 +473,16 @@ html:has(.loader:not(.done)) h1 .w { animation-play-state: paused; } /* headline
   .ticker span:not(.dup) { height:32px; margin-right:36px; }
   .ticker img { height:24px; }
 }
+
+/* ===== Service pages ===== */
+.svc-block { padding-block:32px; } .svc-block h2 { margin-bottom:20px; }
+.svc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:20px; margin-bottom:20px; }
+.svc-card { display:block; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; text-decoration:none; color:inherit; transition:translate .25s, box-shadow .25s; }
+.svc-card img { width:100%; height:auto; margin-bottom:12px; }
+a.svc-card:hover { translate:0 -6px; box-shadow:0 18px 40px #0002; }
+.svc-card span { font-weight:700; color:var(--teal); }
+.svc-hero { display:grid; grid-template-columns:1fr 1fr; column-gap:48px; align-items:center; }
+.svc-hero > * { grid-column:1; } .svc-hero > img { grid-column:2; grid-row:1 / span 3; width:100%; height:auto; }
+.svc-chart { margin:0; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:24px; }
+.svc-chart svg { display:block; width:100%; max-width:640px; margin:auto; }
+@media (max-width:800px) { .svc-hero { grid-template-columns:1fr; } .svc-hero > img { grid-column:1; grid-row:auto; margin-top:24px; } }
