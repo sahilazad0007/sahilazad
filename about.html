@@ -22,19 +22,50 @@
     .about-list a { color:inherit; }
     @media (max-width:800px) { .about-row { grid-template-columns:1fr; gap:20px; } }
   </style>
+  <style>
+    .about-top { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:40px; align-items:center; }
+    .flow { background:#082f35; color:#fff; border-radius:28px; padding:clamp(20px,4vw,32px); }
+    .flow p { color:#b9d3ce; }
+    .flow ul { list-style:none; margin:18px 0; padding:0; display:grid; gap:10px; }
+    .flow li { display:grid; grid-template-columns:90px 1fr; gap:12px; align-items:center; }
+    .flow i { height:14px; border-radius:9px; background:#dff25b; width:var(--w); transform-origin:left; animation:tidy 1.4s cubic-bezier(.2,.8,.2,1) both; animation-delay:var(--d); }
+    @keyframes tidy { from { transform:translateX(var(--x)) scaleX(.25); opacity:.3; } }
+    .about-list li { border-left:3px solid var(--line); padding-left:18px; transition:border-color .2s,transform .2s; }
+    .about-list li:hover { border-color:var(--teal); transform:translateX(6px); }
+    .about-row details { border-bottom:1px solid var(--line); padding:16px 0; }
+    .about-row summary { cursor:pointer; font-weight:700; }
+    .about-row details p { margin-top:10px; }
+    .js .about-row { opacity:0; transform:translateY(24px); transition:opacity .6s,transform .6s; }
+    .js .about-row.in { opacity:1; transform:none; }
+    @media (max-width:600px) { .about-top .button { width:100%; text-align:center; } .about-top { padding-block:40px; } }
+    @media (prefers-reduced-motion:reduce) { .js .about-row { opacity:1; transform:none; } }
+  </style>
 </head>
 <body data-page="about">
 <main id="main" class="wrap">
   <header class="about-top">
-    <h1>I’m Sahil, an MIS and data analyst.</h1>
-    <p class="lead">I turn scattered spreadsheets into reports and dashboards that people can trust and use.</p>
-    <div class="actions"><a class="button" href="contact.html">Discuss your project</a><a class="button button-outline" href="services.html">View services</a></div>
+    <div>
+      <h1>I’m Sahil, an MIS and data analyst.</h1>
+      <p class="lead">I turn scattered spreadsheets into reports and dashboards that people can trust and use.</p>
+      <div class="actions"><a class="button" href="contact.html">Discuss your project</a><a class="button button-outline" href="services.html">View services</a></div>
+    </div>
+    <figure class="flow" aria-label="Illustration of scattered data lining up into a report"><h3>From scattered to sorted</h3><ul aria-hidden="true"><li><span>Sales</span><i style="--w:92%;--x:60px;--d:0.2s"></i></li><li><span>Stock</span><i style="--w:68%;--x:-20px;--d:0.35s"></i></li><li><span>Expenses</span><i style="--w:48%;--x:90px;--d:0.5s"></i></li><li><span>Pending</span><i style="--w:30%;--x:30px;--d:0.65s"></i></li></ul><p>Illustration only, not client data.</p></figure>
   </header>
   <section class="about-row" aria-labelledby="story"><h2 id="story">My approach to the work</h2><div><p>I started with Excel and Google Sheets, then brought in SQL, Power BI and Apps Script as the problems grew.</p><p>I enjoy the work that happens before a dashboard looks finished: untangling inputs, agreeing on what a number means and making the process repeatable.</p></div></section>
   <section class="about-row" aria-labelledby="help"><h2 id="help">What I can help with</h2><div><ul class="about-list"><li><h3><a href="process-automation.html">Spreadsheet automation</a></h3><p>Repetitive Excel and Google Sheets tasks, automated with VBA and Apps Script.</p></li><li><h3><a href="business-intelligence.html">Dashboards</a></h3><p>Sales, finance and operations reporting in Power BI and Looker Studio.</p></li><li><h3><a href="web-development.html">Simple websites</a></h3><p>Clear, responsive sites for small businesses and personal brands.</p></li></ul></div></section>
   <section class="about-row" aria-labelledby="principles"><h2 id="principles">How I think about data</h2><div><ul class="about-list"><li><h3>Define it once</h3><p>Each metric gets one written definition before any chart is built.</p></li><li><h3>Make it repeatable</h3><p>A report should not depend on someone remembering twelve steps.</p></li><li><h3>Show the failures</h3><p>Checks and alerts catch a missing file or a wrong total before the reader does.</p></li></ul></div></section>
   <section class="about-row" aria-labelledby="tools"><h2 id="tools">Tools I work with</h2><div><ul class="about-list"><li><h3>Data and reporting</h3><p>Excel, Google Sheets, SQL, Power BI, DAX, Power Query and Looker Studio</p></li><li><h3>Automation and web</h3><p>Google Apps Script, VBA, HTML, CSS and JavaScript</p></li></ul></div></section>
+  <section class="about-row" aria-labelledby="process"><h2 id="process">How we’d work together</h2><div><ul class="about-list"><li><h3>1. Understand the task</h3><p>You show me the report or process, and we agree on what it should produce.</p></li><li><h3>2. Build a first version</h3><p>I work with sample or masked data so you can check the logic early.</p></li><li><h3>3. Test and adjust</h3><p>We compare the output with your manual numbers and fix differences.</p></li><li><h3>4. Hand over</h3><p>You get the working file or dashboard with simple instructions.</p></li></ul></div></section>
+  <section class="about-row" aria-labelledby="faq"><h2 id="faq">Common questions</h2><div><details><summary>What should I share first?</summary><p>A sample of your sheet with private details removed, and a short note on the result you want.</p></details><details><summary>Do I need new software?</summary><p>Often not. Many tasks can be automated in the Excel or Google Sheets you already use.</p></details><details><summary>Can you work with messy data?</summary><p>Yes. Cleaning and arranging the data is usually the first part of the job.</p></details></div></section>
   <section class="closing"><h2>Have a problem worth solving?</h2><div class="actions"><a class="button" href="contact.html">Send a message</a><a class="button button-outline" href="https://shorturl.at/rAhnJ" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></div></section>
 </main>
+  <script>
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("js");
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.1 });
+      document.querySelectorAll(".about-row").forEach((el) => io.observe(el));
+    }
+  </script>
+
 </body>
 </html>
