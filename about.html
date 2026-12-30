@@ -40,6 +40,28 @@
     @media (max-width:600px) { .about-top .button { width:100%; text-align:center; } .about-top { padding-block:40px; } }
     @media (prefers-reduced-motion:reduce) { .js .about-row { opacity:1; transform:none; } }
   </style>
+  <style>
+    .about-top { background:#082f35; color:#fff; border-radius:36px; margin-top:24px; padding:clamp(28px,5vw,72px); }
+    .about-top h1,.about-top h3 { color:#fff; }
+    .about-top .lead { color:#b9d3ce; }
+    .about-top .button { background:#dff25b; border-color:#dff25b; color:#082f35; }
+    .about-top .button-outline { background:transparent; border-color:#fff; color:#fff; }
+    .about-top .flow { background:#10454c; margin:0; }
+    @media (min-width:900px) {
+      .about-top { grid-template-columns:1.15fr 1fr; min-height:540px; }
+      .about-top h1 { font-size:clamp(3rem,4.6vw,4.3rem); }
+      .flow li { padding-block:10px; }
+      .flow i { height:22px; }
+      [aria-labelledby="help"],[aria-labelledby="principles"],[aria-labelledby="process"] { grid-template-columns:1fr; gap:28px; }
+      [aria-labelledby="help"] .about-list,[aria-labelledby="principles"] .about-list { grid-template-columns:repeat(3,1fr); }
+      [aria-labelledby="help"] li { background:var(--card); border:1px solid var(--line); border-top:6px solid var(--teal); border-radius:20px; padding:32px 28px; min-height:200px; }
+      [aria-labelledby="help"] li:hover { transform:translateY(-8px); box-shadow:0 10px 0 #dff25b; }
+      [aria-labelledby="principles"] { background:var(--card); border:0; border-radius:28px; padding:48px; margin-block:24px; }
+      [aria-labelledby="process"] .about-list { grid-template-columns:repeat(4,1fr); gap:0; }
+      [aria-labelledby="process"] li { border-left:0; border-top:4px solid var(--teal); padding:24px 24px 0 0; }
+      [aria-labelledby="process"] li:hover { transform:translateY(-4px); }
+    }
+  </style>
 </head>
 <body data-page="about">
 <main id="main" class="wrap">
