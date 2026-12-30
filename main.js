@@ -2,10 +2,11 @@ const ROOT = location.pathname.includes("/notes/") ? "../" : "";
 const SHOW_BLOG = false; // change to true to bring the blog back
 
 const navigation = [
-  ["home", "index.html", "Home"], ["about", "about.html", "About"],
+  ["home", "index.html", "Home"],
   ["services", "services.html", "Services"],
   ["projects", "projects.html", "Projects"],
   ...(SHOW_BLOG ? [["blog", "blog.html", "Blog"]] : []),
+  ["about", "about.html", "About"],
   ["contact", "contact.html", "Contact"]
 ];
 const currentPage = document.body.dataset.page;
