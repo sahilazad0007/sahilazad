@@ -345,8 +345,8 @@ document.querySelectorAll(".topics details").forEach((d) => {
 
   (function loop() {
     rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
-    dot.style.transform = `translate(${x}px,${y}px)`;
-    ring.style.transform = `translate(${rx}px,${ry}px)`;
+   dot.style.translate = `${x}px ${y}px`;
+ring.style.translate = `${rx}px ${ry}px`;
     requestAnimationFrame(loop);
   })();
 })();
