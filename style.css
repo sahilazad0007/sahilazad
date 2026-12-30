@@ -457,3 +457,19 @@ html:has(.loader:not(.done)) h1 .w { animation-play-state: paused; } /* headline
   .fx.fx-in { opacity:1; transform:none; transition:opacity .7s var(--d,0s), transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s), box-shadow .2s, border-color .2s; }
   .topics details.fx-in:hover, .process li.fx-in:hover { transform:translateY(-6px) rotate(-.6deg); transition-delay:0s; }
 }
+
+/* ===== Mobile: more compact home page ===== */
+@media (max-width: 600px) {
+  .home-hero { gap:24px; padding-block:28px 32px; }
+  .home-hero .actions { margin-top:20px; gap:10px; }
+  .home-hero .button { padding:9px 18px; font-size:.9rem; }
+  .lead { font-size:1.05rem; }
+  .board { padding:14px; border-radius:22px; width:100%; max-width:380px; margin-inline:auto; }
+  #tiles { height:200px; }
+  .switch { margin:10px 0 6px; }
+  .switch button { padding:5px 14px; font-size:.85rem; }
+  figcaption { font-size:.75rem; line-height:1.45; }
+  .ticker { padding:10px 0; }
+  .ticker span:not(.dup) { height:32px; margin-right:36px; }
+  .ticker img { height:24px; }
+}
