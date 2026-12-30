@@ -408,3 +408,30 @@ ring.style.translate = `${rx}px ${ry}px`;
   document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) set(false); });
   wrap.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); btn.focus(); } });
 })();
+
+// ===== Animations: click ripple and staggered scroll reveal =====
+(function extraMotion() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("pointerdown", (e) => {
+    const b = e.target.closest(".button, .switch button");
+    if (!b) return;
+    const r = b.getBoundingClientRect(), s = document.createElement("span");
+    s.className = "ripple";
+    s.style.left = `${e.clientX - r.left}px`;
+    s.style.top = `${e.clientY - r.top}px`;
+    b.append(s);
+    setTimeout(() => s.remove(), 600);
+  });
+  if (!("IntersectionObserver" in window)) return;
+  const items = document.querySelectorAll(".topics details, .process li, .faq details, .area-head, .closing, .showcase");
+  const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("fx-in");
+    io.unobserve(entry.target);
+  }), { threshold: 0.1 });
+  items.forEach((el, i) => {
+    el.style.setProperty("--d", `${(i % 3) * 0.1}s`);
+    el.classList.add("fx");
+    io.observe(el);
+  });
+})();
