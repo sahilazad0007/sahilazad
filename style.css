@@ -570,12 +570,3 @@ a.svc-card:hover { translate:0 -6px; box-shadow:0 18px 40px #0002; }
 [data-page="home"] .bx-card p, [data-page="home"] .bx-go, [data-page="home"] .bx-num, [data-page="home"] .showcase a span, [data-page="home"] .p-num, [data-page="home"] figcaption { font-size:.9rem; line-height:1.5; }
 [data-page="home"] .eyebrow, [data-page="home"] .bx-tag, [data-page="home"] .p-phase, [data-page="home"] .p-phase + b, [data-page="home"] .showcase em, [data-page="home"] li b { font-size:.8rem; }
 [data-page="home"] main .button, [data-page="home"] .switch button { font-size:.95rem; }
-
-/* ===== Home page: larger sizes, matching "How it works" ===== */
-[data-page="home"] main h2 { font-size:clamp(2rem,4.6vw,3.4rem); line-height:1.1; }
-[data-page="home"] main h3, [data-page="home"] .process-note strong { font-size:1.3rem; }
-[data-page="home"] main p, [data-page="home"] .faq summary { font-size:1.125rem; }
-[data-page="home"] .bx-card p, [data-page="home"] .bx-go, [data-page="home"] .bx-num, [data-page="home"] .showcase a span, [data-page="home"] .p-num, [data-page="home"] figcaption { font-size:1rem; }
-[data-page="home"] .eyebrow, [data-page="home"] .bx-tag { font-size:.95rem; }
-[data-page="home"] main .button { font-size:1rem; }
-@media (min-width:901px) and (max-width:1100px) { [data-page="home"] .bx-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
