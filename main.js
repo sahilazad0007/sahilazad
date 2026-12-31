@@ -435,3 +435,21 @@ ring.style.translate = `${rx}px ${ry}px`;
     io.observe(el);
   });
 })();
+
+// ===== Home services: spotlight and staggered entrance =====
+(function bento() {
+  const cards = document.querySelectorAll(".bx-card");
+  if (!cards.length) return;
+  cards.forEach((c) => c.addEventListener("pointermove", (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    c.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.replace("wait", "show");
+    io.unobserve(entry.target);
+  }), { threshold: 0.15 });
+  cards.forEach((c, i) => { c.style.setProperty("--d", `${(i % 3) * 0.12}s`); c.classList.add("wait"); io.observe(c); });
+})();
