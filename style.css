@@ -559,3 +559,6 @@ a.svc-card:hover { translate:0 -6px; box-shadow:0 18px 40px #0002; }
 .bx h3 { font-size:.9rem; line-height:1.25; }
 .bx-card p { font-size:.78rem; }
 .bx-go { font-size:.78rem; }
+
+/* Services panel: same width as Projects */
+.bx.wrap { width:min(100% - 40px,1180px); max-width:none; margin-inline:auto; border-radius:32px; }
