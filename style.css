@@ -548,3 +548,14 @@ a.svc-card:hover { translate:0 -6px; box-shadow:0 18px 40px #0002; }
 .bx-card p { font-size:.85rem; line-height:1.45; margin-bottom:8px; }
 .bx-go { font-size:.85rem; }
 @media (max-width:600px) { .bx { margin-inline:12px; } .bx-art { height:90px; } }
+
+/* ===== Home services: smaller cards, same panel width ===== */
+@media (min-width:901px) {
+  .bx-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+  .bx-card, .bx-card:nth-child(-n+2), .bx-card:last-child { grid-column:auto; }
+}
+.bx-card { padding:12px; }
+.bx-art { height:76px; }
+.bx h3 { font-size:.9rem; line-height:1.25; }
+.bx-card p { font-size:.78rem; }
+.bx-go { font-size:.78rem; }
