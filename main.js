@@ -453,3 +453,15 @@ ring.style.translate = `${rx}px ${ry}px`;
   }), { threshold: 0.15 });
   cards.forEach((c, i) => { c.style.setProperty("--d", `${(i % 3) * 0.12}s`); c.classList.add("wait"); io.observe(c); });
 })();
+
+// Footer stays hidden until the visitor scrolls to it
+(function footerReveal() {
+  const footer = document.querySelector(".site-footer");
+  if (!footer || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  footer.classList.add("footer-hidden");
+  new IntersectionObserver(([entry]) => {
+    footer.classList.toggle("footer-hidden", !entry.isIntersecting);
+  }).observe(footer);
+  footer.addEventListener("focusin", () => footer.classList.remove("footer-hidden"));
+})();
