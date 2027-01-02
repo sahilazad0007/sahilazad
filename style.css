@@ -591,3 +591,16 @@ a.svc-card:hover { translate:0 -6px; box-shadow:0 18px 40px #0002; }
   .sub-toggle { display:none; } .submenu { border:0; padding-left:12px; }
   .theme-toggle { margin:6px 0 0; }
 }
+
+/* ===== Footer: flat, appears on scroll ===== */
+.site-footer { background:var(--card); color:var(--ink); border-top:1px solid var(--line); margin-top:48px; padding-block:28px; }
+.site-footer .footer-top { margin:0; padding-bottom:20px; border-bottom:1px solid var(--line); }
+.site-footer .footer-line { font-size:1.4rem; color:var(--ink); }
+.site-footer .footer-inner { min-height:0; margin-top:18px; font-size:.95rem; }
+.site-footer :is(a, p) { color:var(--ink); }
+.site-footer .button { background:var(--ink); border-color:var(--ink); color:var(--paper); border-radius:8px; }
+.site-footer.footer-hidden { opacity:0; translate:0 60px; }
+.site-footer { transition:opacity .6s, translate .6s; }
+@media (prefers-reduced-motion:reduce) { .site-footer { transition:none; } }
+.site-footer .footer-top { width:min(100% - 40px,1180px); margin-inline:auto; padding:0 0 20px; }
+.site-footer .footer-inner { width:min(100% - 40px,1180px); margin-inline:auto; }
